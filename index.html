@@ -1,0 +1,67 @@
+from pathlib import Path
+
+html = r"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delícias da Jô</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff8ef;color:#4b2b18}
+header{background:#6b3e22;padding:25px;text-align:center;color:white}
+h1{margin:0}
+.container{max-width:600px;margin:auto;padding:20px}
+.produto{background:white;border-radius:15px;padding:15px;margin:15px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #ddd}
+button{background:#8b5a2b;color:white;border:0;padding:8px 12px;border-radius:8px;font-size:16px}
+.qtd{margin:0 10px;font-weight:bold}
+.final{background:#6b3e22;color:white;padding:15px;border-radius:15px;margin-top:20px}
+input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+</style>
+</head>
+<body>
+<header>
+<h1>🍯 Delícias da Jô</h1>
+<p>Pães de mel e trufas artesanais feitos com carinho ❤️</p>
+</header>
+
+<div class="container">
+<div class="produto">
+<span>🍯 Pão de Mel - R$ 6,00</span>
+<div><button onclick="alterar(0, -1)">-</button><span class="qtd" id="q0">0</span><button onclick="alterar(0, 1)">+</button></div>
+</div>
+
+<div class="produto">
+<span>🍓 Trufa de Morango - R$ 12,00</span>
+<div><button onclick="alterar(1, -1)">-</button><span class="qtd" id="q1">0</span><button onclick="alterar(1, 1)">+</button></div>
+</div>
+
+<div class="produto">
+<span>🍇 Trufa de Uva - R$ 12,00</span>
+<div><button onclick="alterar(2, -1)">-</button><span class="qtd" id="q2">0</span><button onclick="alterar(2, 1)">+</button></div>
+</div>
+
+<div class="final">
+<h3>Seu pedido</h3>
+<p id="total">Total: R$ 0,00</p>
+<input placeholder="Nome">
+<input placeholder="Endereço">
+<input placeholder="Telefone">
+<button onclick="alert('Pedido enviado! Pagamento via Pix será confirmado pelo WhatsApp.')">Finalizar pedido</button>
+</div>
+</div>
+
+<script>
+let qtd=[0,0,0];
+let preco=[6,12,12];
+function alterar(i,v){
+ qtd[i]=Math.max(0,qtd[i]+v);
+ document.getElementById('q'+i).innerText=qtd[i];
+ let total=qtd[0]*6+qtd[1]*12+qtd[2]*12;
+ document.getElementById('total').innerText='Total: R$ '+total.toFixed(2).replace('.',',');
+}
+</script>
+</body>
+</html>"""
+
+Path("/mnt/data/delicias_da_jo_site.html").write_text(html, encoding="utf-8")
+"/mnt/data/delicias_da_jo_site.html"
